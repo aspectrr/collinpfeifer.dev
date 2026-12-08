@@ -77,19 +77,19 @@ export default function Narrative() {
 			<div class={{ paintings: true, on: index() === 2 }} ref={layer} aria-hidden="true">
 				<img
 					class="p1"
-					src="https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Wright%20of%20Derby%20-%20Vesuvius%20from%20Portici.jpg?width=1200"
+					src="/paintings/vesuvius-portici.jpg"
 					alt=""
 					loading="lazy"
 				/>
 				<img
 					class="p2"
-					src="https://commons.wikimedia.org/wiki/Special:FilePath/Pierre-Jacques%20Volaire%20(1729-1792%5E)%20-%20Vesuvius%20Erupting%20at%20Night%20-%20CVCSC%20%2C%200343.S%20-%20Compton%20Verney%20Art%20Gallery.jpg?width=1000"
+					src="/paintings/vesuvius-night.jpg"
 					alt=""
 					loading="lazy"
 				/>
 				<img
 					class="p3"
-					src="https://commons.wikimedia.org/wiki/Special:FilePath/Death%20of%20Sardanapalus%20by%20Eug%C3%A8ne%20Delacroix.jpg?width=1000"
+					src="/paintings/sardanapalus.jpg"
 					alt=""
 					loading="lazy"
 				/>
