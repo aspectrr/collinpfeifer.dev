@@ -626,10 +626,12 @@ a.corner-cta:hover {
 
   @keyframes settle {
     from {
+      opacity: 0.01;
       transform: translate(var(--fx, 0vw), 7vh) rotate(var(--fr, 0deg));
     }
 
     to {
+      opacity: 1;
       transform: translate(0vw, 0vh) rotate(0deg);
     }
   }
