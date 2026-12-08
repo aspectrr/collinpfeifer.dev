@@ -6,3 +6,9 @@ dist/
 .lighthouseci/
 coverage/
 *.log
+
+/.crush.json
+/.pi-lens/
+/.env*
+!/.env.example
+*.tsbuildinfo
