@@ -1,190 +1,37 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import "../../styles/content.css";
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-    const posts = await getCollection("blog", ({ data }) => !data.draft);
-    return posts.map((post) => ({
-        params: { slug: post.slug },
-        props: post,
-    }));
+	const posts = await getCollection("blog", ({ data }) => !data.draft);
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
-type Props = CollectionEntry<"blog">;
 
-const post = Astro.props;
-const { Content } = await post.render();
-
-let seriesPosts: CollectionEntry<"blog">[] = [];
-let prevPart: CollectionEntry<"blog"> | undefined;
-let nextPart: CollectionEntry<"blog"> | undefined;
-
-if (post.data.series) {
-    const allPosts = await getCollection("blog", ({ data }) => !data.draft);
-    seriesPosts = allPosts
-        .filter((p) => p.data.series === post.data.series)
-        .sort((a, b) => (a.data.partNumber ?? 0) - (b.data.partNumber ?? 0));
-    const currentIndex = seriesPosts.findIndex((p) => p.slug === post.slug);
-    if (currentIndex > 0) prevPart = seriesPosts[currentIndex - 1];
-    if (currentIndex < seriesPosts.length - 1) nextPart = seriesPosts[currentIndex + 1];
-}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) =>
+	d.toLocaleDateString("en-us", { month: "long", day: "numeric", year: "numeric" });
 ---
 
-<Layout title={post.data.title}>
-    <div class="min-h-screen text-white bg-black">
-        <Header active="blog" tagline={false}>
-            <h1 class="mt-8 text-3xl md:text-5xl font-serif italic text-neutral-100 leading-tight">
-                {post.data.title}
-            </h1>
-
-            <div class="mt-4 text-sm text-neutral-500">
-                {
-                    post.data.pubDate.toLocaleDateString("en-us", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                    })
-                }
-            </div>
-        </Header>
-
-        <main class="px-6 pb-24 mt-6">
-            <article class="mx-auto max-w-2xl">
-                {post.data.series && seriesPosts.length > 1 && (
-                    <div class="mb-8 p-4 rounded-lg bg-neutral-900/50 border border-neutral-800">
-                        <p class="text-xs font-mono text-neutral-500 uppercase tracking-wider mb-2">
-                            Series · Part {post.data.partNumber} of {seriesPosts.length}
-                        </p>
-                        <p class="text-sm text-neutral-300 font-serif italic">
-                            {post.data.series.split("-").map((w: string) => w[0].toUpperCase() + w.slice(1)).join(" ")}
-                        </p>
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            {seriesPosts.map((sp) => (
-                                <a
-                                    href={`/blog/${sp.slug}`}
-                                    class:list={["text-xs px-2 py-1 rounded border transition-colors",
-                                        sp.slug === post.slug
-                                            ? "bg-[#228B22]/20 border-[#228B22] text-[#228B22]"
-                                            : "bg-neutral-800/50 border-neutral-700 text-neutral-400 hover:text-neutral-200 hover:border-neutral-500"
-                                    ]}
-                                >
-                                    Part {sp.data.partNumber}
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-                )}
-                <div class="prose max-w-none">
-                    <Content />
-                </div>
-            </article>
-
-            {(prevPart || nextPart) && (
-                <div class="mx-auto max-w-2xl mt-12 flex justify-between gap-4">
-                    {prevPart ? (
-                        <a
-                            href={`/blog/${prevPart.slug}`}
-                            class="flex-1 p-4 rounded-lg bg-neutral-900/50 border border-neutral-800 hover:border-neutral-600 transition-all duration-300 no-underline"
-                        >
-                            <p class="text-xs font-mono text-neutral-500">← Previous</p>
-                            <p class="text-sm text-neutral-300 font-serif italic mt-1">
-                                Part {prevPart.data.partNumber}: {prevPart.data.partTitle || prevPart.data.title}
-                            </p>
-                        </a>
-                    ) : <div class="flex-1" />}
-                    {nextPart ? (
-                        <a
-                            href={`/blog/${nextPart.slug}`}
-                            class="flex-1 p-4 rounded-lg bg-neutral-900/50 border border-neutral-800 hover:border-neutral-600 transition-all duration-300 no-underline text-right"
-                        >
-                            <p class="text-xs font-mono text-neutral-500">Next →</p>
-                            <p class="text-sm text-neutral-300 font-serif italic mt-1">
-                                Part {nextPart.data.partNumber}: {nextPart.data.partTitle || nextPart.data.title}
-                            </p>
-                        </a>
-                    ) : <div class="flex-1" />}
-                </div>
-            )}
-        </main>
-    </div>
-</Layout>
-
-<style is:global>
-    /* Shared a/ul/ol/li/code/pre rules live in src/styles/content.css. */
-
-    .prose h2 {
-        font-family: "Instrument Serif", Georgia, serif;
-        font-size: 1.75rem;
-        color: #e5e5e5;
-        margin-top: 3rem;
-        margin-bottom: 1rem;
-        font-weight: normal;
-        letter-spacing: -0.01em;
-    }
-
-    .prose h3 {
-        font-family: "Instrument Serif", Georgia, serif;
-        font-size: 1.35rem;
-        color: #d4d4d4;
-        margin-top: 2.5rem;
-        margin-bottom: 0.75rem;
-        font-weight: normal;
-        letter-spacing: -0.01em;
-    }
-
-    .prose h4 {
-        font-family: "Instrument Serif", Georgia, serif;
-        font-size: 1.15rem;
-        color: #d4d4d4;
-        margin-top: 2rem;
-        margin-bottom: 0.5rem;
-        font-weight: normal;
-    }
-
-    .prose p {
-        margin-bottom: 1.25rem;
-        color: #a3a3a3;
-        line-height: 1.7;
-        font-size: 1.05rem;
-    }
-
-    .prose blockquote {
-        border-left: 2px solid #228B22;
-        padding-left: 1.25rem;
-        margin-left: 0;
-        margin-right: 0;
-        font-style: italic;
-        color: #d4d4d4;
-    }
-
-    .prose strong {
-        color: #ffffff;
-        font-weight: 600;
-    }
-
-    .prose table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 1.25rem;
-        font-size: 0.875rem;
-    }
-
-    .prose thead th {
-        color: #e5e5e5;
-        font-weight: 600;
-        text-align: left;
-        padding: 0.625rem 0.75rem;
-        border-bottom: 1px solid #404040;
-    }
-
-    .prose tbody td {
-        color: #a3a3a3;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #262626;
-    }
-
-    .prose tbody tr:hover {
-        background-color: rgba(23, 23, 23, 0.5);
-    }
-</style>
+<Base
+	title={`${post.data.title} — Collin Pfeifer`}
+	description={post.data.description ?? `${post.data.title}, from the writing of Collin Pfeifer.`}
+>
+	<article class="wrap">
+		<header class="article-header">
+			<span class="kicker">
+				<time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+				{
+					post.data.updatedDate && (
+						<span> · updated {fmt(post.data.updatedDate)}</span>
+					)
+				}
+			</span>
+			<h1 class="display">{post.data.title}</h1>
+		</header>
+		<div class="prose">
+			<Content />
+		</div>
+		<a class="back-link" href="/blog">← All writing</a>
+	</article>
+</Base>

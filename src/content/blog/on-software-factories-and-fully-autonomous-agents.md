@@ -43,6 +43,7 @@ But agents can't operate that way. They need truth to work effectively. And buil
 ## What Needs to Change
 
 We need tools that:
+
 - Give agents direct access to ground truth (production systems, raw data, actual workflows)
 - Provide automated feedback loops (tests, metrics, validation)
 - Minimize the need for interpretation and analogy

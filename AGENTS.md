@@ -1,33 +1,26 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Project
-
-Personal website (collinpfeifer.dev). Recently migrated from Vite + React to Astro.
+Personal website (collinpfeifer.dev). Astro 5 + Solid islands, built and run entirely with bun.
 
 ## Commands
 
-- `bun dev` - dev server at localhost:4321
-- `bun build` - production build to `./dist/`
-- `bun preview` - preview production build locally
-- `bun lint` - run lint checks
-- `bun format` - format the codebase
+- `bun dev` — dev server at localhost:4321
+- `bun build` — production build to `./dist/`
+- `bun preview` — preview production build
+- `bun run check` — Astro type check
+- `bun run lint` / `bun run fmt` / `bun run fmt:check` — bun built-in lint/format
+- No test framework configured.
 
-No automated test commands configured.
+## Stack & conventions
 
-## Stack
-
-- **Framework**: Astro 5 (static site generator)
-- **UI**: Astro components and standard web platform features
-- **Package manager**: bun
-- **TypeScript**: enabled with a strict configuration
-
-## Architecture
-
-Standard Astro project layout:
-- `src/pages/` - file-based routing (`.astro` files)
-- `src/layouts/` - page wrapper components (`Layout.astro` provides HTML shell)
-- `src/components/` - reusable components (`.astro` for static, `.tsx` for SolidJS interactive)
-- `src/assets/` - images/SVGs processed by Astro's asset pipeline
-- `public/` - static files served as-is (favicons)
+- Static output, deployed to Render (see `render.yaml`); CI in `.github/workflows/ci.yml`
+  runs format, lint, type check, build, and a Lighthouse gate (perf ≥ 0.9, a11y = 1.0,
+  best-practices ≥ 0.95, SEO = 1.0). Never weaken these gates without asking.
+- **Typography is the product.** Display font stack lives in `src/styles/global.css`
+  (`Reckless Neue → Reckless → Fraunces Variable → Georgia`). Do not introduce other
+  display fonts. UI/body copy uses the system Helvetica stack.
+- Black (`#000`) on white (`#fff`), hairline rules (`#e6e6e6`), generous whitespace.
+  No Tailwind, no extra UI deps — tokens and components in `src/styles/global.css`.
+- Blog: Markdown in `src/content/blog/`, schema in `src/content.config.ts`
+  (title, pubDate, optional description/updatedDate/draft/series fields).
+- Interactive bits are Solid islands in `src/components/`, hydrated with `client:*` directives.

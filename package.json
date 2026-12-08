@@ -1,26 +1,30 @@
 {
-  "name": "collinpfeifer-dev",
+  "name": "collinpfeifer.dev",
   "type": "module",
-  "version": "0.0.1",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run gen:og && astro build",
-    "gen:og": "bun run scripts/gen-og.ts",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro",
-    "typecheck": "tsc -b"
+    "test": "bun test",
+    "lint": "bun lint \"src/**/*.ts\" astro.config.mjs",
+    "fmt": "bun fmt \"src/**/*.ts\" \"src/**/*.css\" \"src/**/*.md\" astro.config.mjs",
+    "fmt:check": "bun fmt --check \"src/**/*.ts\" \"src/**/*.css\" \"src/**/*.md\" astro.config.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "@astrojs/mdx": "^4.3.13",
-    "@napi-rs/canvas": "^1.0.2",
-    "@tailwindcss/vite": "^4.1.18",
-    "@types/node": "^25.6.0",
-    "astro": "^5.17.1",
-    "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/solid-js": "8.0.0",
+    "@fontsource-variable/fraunces": "^5.2.6",
+    "astro": "7.4.14",
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/bun": "^1.4.5",
+    "typescript": "^5.9.2"
   }
 }

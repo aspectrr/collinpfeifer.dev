@@ -12,7 +12,6 @@ Writing forces you to extract the logical thread between your ideas and to not b
 
 It is one long formal proof (i would rather say philisophical proof, but can be mathematical in a way), to explain an idea. When you come along a misstep or a fault, that is where the insights come. Have yo been crayz this entire time? Or do you have the answer to cross the cashm? maybe you don't know as well which is totally fine. Time to do research and figure it out.
 
-
 I think it is a level of artistic expression as well. You are forced to explain the things that you are thinking which can be very helpful.
 
 Could there be a possible danger as well? Like how Bezos describes initial ideas like acorns and how if we are not careful we can kill them? Does writing help acrons grow or do we need the partly ambigious lying mind to help them grow? Do we need that level of misrepresentation to get started?

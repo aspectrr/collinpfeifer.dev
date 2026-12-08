@@ -69,6 +69,7 @@ You need some sort of sandbox to push what you want under the agents.
 ## Conclusion
 
 The reality is that as we scale AI agent operations, we can't rely on:
+
 - Just telling agents "you're in production"
 - Dev/staging environments that don't match production reality
 - Manual supervision of every agent's actions

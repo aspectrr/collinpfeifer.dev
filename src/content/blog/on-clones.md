@@ -22,22 +22,17 @@ This is what makes the agents so powerful, you can give it a test and say this i
 
 In the world that I come from (Linux, Data Engineer, sys-admin), the feedback/debugging loops are not as clear and pretty as testing for code. Agents need a place to test things.
 
-
 ## Why Not Development?
 
-I use development/dev environments at work, we will pull a pipeline into dev to test and make changes before moving those changes over. 
+I use development/dev environments at work, we will pull a pipeline into dev to test and make changes before moving those changes over.
 
-I mean literally that is my workflow right now for the issue we are seeing. I pulled the data into dev, added a logstash config and am testing it and waiting for a review. 
+I mean literally that is my workflow right now for the issue we are seeing. I pulled the data into dev, added a logstash config and am testing it and waiting for a review.
 
-Okay then for example, there is a bug in a pipeline and there is a parsing error. What is stopping an autonomous agent like codex from just having access to a dev logstash, running ansible playbooks to it, deploying the existing pipeline, sending the pipeline to elasticsearch, reading the logs and iterating until the pipeline starts? 
+Okay then for example, there is a bug in a pipeline and there is a parsing error. What is stopping an autonomous agent like codex from just having access to a dev logstash, running ansible playbooks to it, deploying the existing pipeline, sending the pipeline to elasticsearch, reading the logs and iterating until the pipeline starts?
 
 I'm not sure.
 
-Even with ETL pipelines, the errors get logged to the DLQ, agent investigates the DLQ with some read only thing, then how does it test? 
-
-
-
-
+Even with ETL pipelines, the errors get logged to the DLQ, agent investigates the DLQ with some read only thing, then how does it test?
 
 (Sadly) lots of debugging, investigation and testing is done in a production system, almost all the work I do in maintaining these environments are in production systems.
 
@@ -55,10 +50,9 @@ Basically they each need a seperate environment.
 
 ## Environments
 
-The problem. Agents need a fully seperate ephemeral environment that contains the problem they need to fix. This is what gives us the feedback loop to heaven. 
+The problem. Agents need a fully seperate ephemeral environment that contains the problem they need to fix. This is what gives us the feedback loop to heaven.
 
 Okay cool, now second issue. Cloning the environment where the agents need to work is hard. If you have ever done hot fixes in prod, you know it's hard. There is config drift all the time. The IaC is not the source of truth, production (usually, sadly) is.
-
 
 ## BUTTTTTTT....
 
@@ -69,7 +63,6 @@ But these are the environments where real humans work today that agents will nee
 ## Finally
 
 That is the problem I am trying to solve. Ephemeral environments that match reality (enough) to give autonomous agents a full feedback loop for us to achieve all the awesome qualities of agents, safely.
-
 
 ## TLDR holy fucking shit collin
 
