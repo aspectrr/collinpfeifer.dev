@@ -79,19 +79,22 @@ export default function Narrative() {
 					class="p1"
 					src="/paintings/vesuvius-portici.jpg"
 					alt=""
-					loading="lazy"
+					decoding="async"
+					fetchpriority="low"
 				/>
 				<img
 					class="p2"
 					src="/paintings/vesuvius-night.jpg"
 					alt=""
-					loading="lazy"
+					decoding="async"
+					fetchpriority="low"
 				/>
 				<img
 					class="p3"
 					src="/paintings/sardanapalus.jpg"
 					alt=""
-					loading="lazy"
+					decoding="async"
+					fetchpriority="low"
 				/>
 			</div>
 
