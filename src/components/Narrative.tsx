@@ -50,7 +50,7 @@ export default function Narrative() {
 
 	return (
 		<div class="narrative">
-			<div class={{ stage: true, "stage-quiet": index() > 0 }} aria-hidden={index() > 0}>
+			<div class={{ stage: true, "stage-quiet": index() > 0 }} aria-hidden={index() > 0 ? "true" : undefined}>
 				<h1 class="hero">
 					<span class="w w-made">
 						<span class="wi">Made</span>

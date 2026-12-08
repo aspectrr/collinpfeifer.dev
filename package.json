@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "bun test",
     "lint": "bun lint \"src/**/*.ts\" astro.config.mjs",
     "fmt": "bun fmt \"src/**/*.ts\" \"src/**/*.css\" \"src/**/*.md\" astro.config.mjs",
     "fmt:check": "bun fmt --check \"src/**/*.ts\" \"src/**/*.css\" \"src/**/*.md\" astro.config.mjs"
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/bun": "^1.4.5",
     "typescript": "^5.9.2"
   }
 }
