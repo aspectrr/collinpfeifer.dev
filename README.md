@@ -1,46 +1,50 @@
-# Astro Starter Kit: Basics
+# collinpfeifer.dev
 
-```sh
-bun create astro@latest -- --template basics
-```
+Personal site of Collin Pfeifer. Static, typography-first, black on white.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- Astro 5 (static output) + Solid islands (@astrojs/solid-js) + bun
+- Fonts: Reckless (display, licensed) with Fraunces Variable as the wired-in stand-in; system Helvetica stack for UI
+- No Tailwind — tokens live in `src/styles/global.css`
 
-Inside of your Astro project, you'll see the following folders and files:
+## Commands
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- `bun dev` — dev server at localhost:4321
+- `bun build` — production build to `./dist/`
+- `bun preview` — preview the production build
+- `bun run check` — Astro type check
+- `bun run lint` / `bun run fmt` — bun's built-in linter/formatter
+- `bun run fmt:check` — CI formatting gate
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Typography (the point of this site)
 
-## 🧞 Commands
+The font stack is `"Reckless Neue", "Reckless", "Fraunces Variable", Georgia, serif` —
+defined once in `src/styles/global.css`.
 
-All commands are run from the root of the project, from a terminal:
+**To swap in the real LP font:** Louis Poulsen uses Reckless Neue Light, which Displaay
+discontinued (Nov 2026). The closest current purchase is **Reckless Standard XL — Light**,
+upright + italic pair (~€82 with the pair discount) at displaay.net/typeface/reckless —
+include the web license. Then:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+1. Drop the two `.woff2` files into `public/fonts/` (light + light-italic)
+2. Uncomment the `@font-face` block at the top of `src/styles/global.css`
+3. Adjust filenames to match. Done — the stack prefers Reckless automatically.
 
-## 👀 Want to learn more?
+Until then Fraunces (SOFТ axis at 100) stands in and the site ships zero paid-font bytes.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Content
+
+Blog posts: Markdown in `src/content/blog/`. Frontmatter:
+`title` (string), `pubDate` (date), optional `description`, `updatedDate`, `draft`, `series`,
+`partNumber`, `partTitle`. Drafts only render in dev.
+
+## Deploy
+
+Render static site via `render.yaml` (Blueprint). Build: `bun install && bun run build`,
+publish `./dist`, clean URLs, immutable cache on `/_astro/*`. Free tier.
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`): `fmt:check` → `lint` → `astro check` → `build` →
+Lighthouse CI gate (perf ≥ 0.9, a11y = 1.0, best-practices ≥ 0.95, SEO = 1.0) via `lighthouserc.json`.

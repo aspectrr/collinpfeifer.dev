@@ -11,7 +11,7 @@ Before we prove anything about friendship, we need to establish what money actua
 
 <div class="proof">
 
-**Assumption A.** *Money is a store of potential time.*
+**Assumption A.** _Money is a store of potential time._
 
 Every dollar represents time already spent — someone traded hours of their life to earn it. When you spend that dollar, you're converting stored time back into lived time: a meal you didn't have to cook, a ride you didn't have to walk, a tool you didn't have to build. The exchange rate between money and time is subjective, but the relationship holds:
 
@@ -19,23 +19,23 @@ $$M = \sum_{i} t_i \cdot v_i$$
 
 where $t_i$ is the time traded and $v_i$ is the value assigned to that time by the person trading it. This can vary depending on the exchange but the idea is the same.
 
-**Assumption B.** *Money compresses time to outcome.*
+**Assumption B.** _Money compresses time to outcome._
 
-Offer someone double or triple the price and the outcome arrives in half the time. This is not a trick — it's a direct consequence of Assumption A. If money is stored time, then spending more of it injects more time into the system from the other side. The seller reallocates *their* time toward your outcome because the exchange rate became favorable:
+Offer someone double or triple the price and the outcome arrives in half the time. This is not a trick — it's a direct consequence of Assumption A. If money is stored time, then spending more of it injects more time into the system from the other side. The seller reallocates _their_ time toward your outcome because the exchange rate became favorable:
 
 $$T_{outcome} \propto \frac{1}{M_{offered}}$$
 
-**Assumption C.** *Social outcomes are outcomes.*
+**Assumption C.** _Social outcomes are outcomes._
 
 Friendship, trust, connection — these are outcomes like any other. They take time. And if money compresses time to outcome, then money can accelerate the conditions under which friendship forms.
 
 </div>
 
-**Proposition**: *It is a strictly dominant strategy to invest in friendship.*
+**Proposition**: _It is a strictly dominant strategy to invest in friendship._
 
 <div class="proof">
 
-By contradiction. 
+By contradiction.
 
 **Definitions**
 
@@ -92,7 +92,7 @@ For an unbounded super connector, the friends they introduce are also more likel
 
 $$LTV_{SC,\ unbounded} = LTV_{self} + \sum_{j=1}^{n} LTV_{friend_j} \quad \text{where } \frac{dq_j}{dt} > 0$$
 
-The key insight: even a bounded super connector is worth acquiring because the *network multiplier* ($n$) can offset the boundedness of each individual friend. An unbounded super connector is the jackpot — every friend in their network is a divergent series.
+The key insight: even a bounded super connector is worth acquiring because the _network multiplier_ ($n$) can offset the boundedness of each individual friend. An unbounded super connector is the jackpot — every friend in their network is a divergent series.
 
 But none of this means bounded friends are worthless. A bounded friend can hold an idea worth more than the entire LTV of an unbounded friend — a single insight that reshapes how you think. The question is whether you're equipped to extract it.
 
@@ -102,7 +102,7 @@ where $E_{skill}$ is your ability to extract knowledge from any interaction. If 
 
 $$T_{extracted} \propto \frac{1}{E_{skill}}$$
 
-This convolutes the idea of friendship. Are we reducing people to idea dispensers? Not exactly. Unbounded friends give you ideas *and* growth — new tactics, new frameworks, things they pick up along their journey that compound over time. Bounded friends may give you a fixed set of ideas, but one of those ideas could be the most important one you ever hear. The question becomes: **what do you want out of friendship?**
+This convolutes the idea of friendship. Are we reducing people to idea dispensers? Not exactly. Unbounded friends give you ideas _and_ growth — new tactics, new frameworks, things they pick up along their journey that compound over time. Bounded friends may give you a fixed set of ideas, but one of those ideas could be the most important one you ever hear. The question becomes: **what do you want out of friendship?**
 
 $$LTV_{friend} = f(\text{growth, comfort, emotional connection, support, ideas, trust})$$
 
@@ -134,11 +134,11 @@ Your cost to acquire a customer needs to be lower than the lifetime value:
 
 $$CAC < LTV$$
 
-Over time you're profitable by being able to make money from customers over an extended period of time. Starbucks's lifetime value is roughly $16,000. That means they can spend *over* $16,000 to try and acquire new customers. When they run a 50% deal or offer extra stars, they're getting nowhere close to the value you'll give them over your lifetime.
+Over time you're profitable by being able to make money from customers over an extended period of time. Starbucks's lifetime value is roughly $16,000. That means they can spend _over_ $16,000 to try and acquire new customers. When they run a 50% deal or offer extra stars, they're getting nowhere close to the value you'll give them over your lifetime.
 
 ## The Value of Friendship
 
-Now apply this to friends. What is the value of a friendship? How do people interact with you? What does having good friends actually *do* for you?
+Now apply this to friends. What is the value of a friendship? How do people interact with you? What does having good friends actually _do_ for you?
 
 Being social is an important part of being human. Having friends gives you:
 
@@ -150,7 +150,7 @@ That's really the selling point. Talking to people is good.
 
 ## CAF: Cost-to-Acquire-Friends
 
-Now it comes down to: how do you *get* friends? The cost to acquire friends is really about:
+Now it comes down to: how do you _get_ friends? The cost to acquire friends is really about:
 
 1. How often do you find people?
 2. How often do you find people that would qualify as a good friend?
@@ -187,10 +187,10 @@ The best way to make friends is through what people call **super connectors** �
 
 $$CAF_{super\ connector} \approx 0$$
 
-But these are the cream of the crop — the type of people that you *like* to interact with. So where do these people hang out? Do they like networking events? Coffee shops? Are they approachable? Are they not? This helps you find people who could possibly be super connectors and drive your cost to acquire friends down to zero.
+But these are the cream of the crop — the type of people that you _like_ to interact with. So where do these people hang out? Do they like networking events? Coffee shops? Are they approachable? Are they not? This helps you find people who could possibly be super connectors and drive your cost to acquire friends down to zero.
 
 Because at that point, these people will introduce you to other people, and those people will introduce you to other people, and everyone has a good time.
 
 ## Become the Super Connector
 
-The better idea: *become* the super connector. Become the person that people want to hang out with, the type of person that people want to interact with and find. Then people come to you instead of the other way around. You get to introduce people to other people, and everyone gets to become friendly.
+The better idea: _become_ the super connector. Become the person that people want to hang out with, the type of person that people want to interact with and find. Then people come to you instead of the other way around. You get to introduce people to other people, and everyone gets to become friendly.

@@ -1,37 +1,4 @@
-# build output
-dist/
-
-# generated OG images (built by scripts/gen-og.ts on `bun run build`)
-public/og/*.png
-
-# generated types
-.astro/
-
-# dependencies
 node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+dist/
+.astro/
 .DS_Store
-
-# jetbrains setting folder
-.idea/
-
-tsconfig.tsbuildinfo
-.crush.json
-.crush
-.pi
-.pi-lens
-
-# Pix Agent
-.pi/
-.pi-lens/
