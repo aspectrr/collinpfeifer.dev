@@ -145,6 +145,7 @@ html:has(.narrative) {
 .corner {
   position: fixed;
   left: 0;
+  right: 0; /* span the viewport so stacked items get real width; max-width keeps it left-anchored */
   bottom: 0;
   z-index: 20;
   max-width: 60rem;
