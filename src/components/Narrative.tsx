@@ -17,6 +17,13 @@ const MESSAGES: { title: string; cta?: { label: string; href: string } }[] = [
 
 const LAST = MESSAGES.length; // index of the contact screen
 
+// One stackable corner block per screen after the hero, plus the contact end screen.
+// The last screen is always the end block; spare MESSAGES entries stay unreferenced.
+const ITEMS = [
+	...MESSAGES.slice(0, LAST - 1).map((m) => ({ kind: "msg" as const, ...m })),
+	{ kind: "end" as const },
+];
+
 export default function Narrative() {
 	const [index, setIndex] = createSignal(0);
 	let layer: HTMLDivElement | undefined;
@@ -98,31 +105,33 @@ export default function Narrative() {
 				/>
 			</div>
 
-			<Show when={index() > 0} keyed>
-				<div class="corner msg-in">
-					{index() === LAST ? (
-						<div class="corner-end">
-							<a class="end-mail" href="mailto:cpfeifer@basalt.ac">
-								cpfeifer@basalt.ac
-							</a>
-							<a class="end-link" href="/blog">
-								Writing
-							</a>
-						</div>
-					) : (
-						<p class="corner-msg">
-							{MESSAGES[index() - 1].title}{' '}
-							<Show when={MESSAGES[index() - 1].cta} keyed>
-								{(cta) => (
-									<a class="corner-cta" href={cta.href} target="_blank" rel="noopener">
-										{cta.label}
+			<div class="corner">
+				<For each={ITEMS}>
+					{(item, i) => (
+						<div class={{ "corner-item": true, on: index() === i() + 1 }}>
+							{item.kind === "end" ? (
+								<div class="corner-end">
+									<a class="end-mail" href="mailto:cpfeifer@basalt.ac">
+										cpfeifer@basalt.ac
 									</a>
-								)}
-							</Show>
-						</p>
+									<a class="end-link" href="/blog">Writing</a>
+								</div>
+							) : (
+								<p class="corner-msg">
+									{item.title}{' '}
+									<Show when={item.cta} keyed>
+										{(cta) => (
+											<a class="corner-cta" href={cta.href} target="_blank" rel="noopener">
+												{cta.label}
+											</a>
+										)}
+									</Show>
+								</p>
+							)}
+						</div>
 					)}
-				</div>
-			</Show>
+				</For>
+			</div>
 
 			<button
 				class="step-btn"

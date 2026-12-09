@@ -145,10 +145,38 @@ html:has(.narrative) {
 .corner {
   position: fixed;
   left: 0;
+  right: 0; /* span the viewport so stacked items get real width; max-width keeps it left-anchored */
   bottom: 0;
   z-index: 20;
   max-width: 60rem;
   padding: 0 var(--gutter) 4.5rem;
+  pointer-events: none;
+}
+
+/* All screens stacked; transitions (not unmount keyframes) so swaps crossfade in
+	   both directions and stay interruptible mid-scroll. */
+.corner-item {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 4.5rem;
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0, 0, 1),
+    transform 450ms cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s 450ms;
+}
+
+.corner-item.on {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0, 0, 1),
+    transform 450ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .corner-msg {
@@ -233,14 +261,27 @@ a.corner-cta:hover {
 }
 
 @media (max-width: 640px) {
-  .paintings img.p2,
-  .paintings img.p3 {
-    display: none;
+  /* Three-up collage, staggered so it stays airy: p1 top-left, tall p2 top-right,
+	   p3 below-center. Sized to clear the corner text (~top 55% on a 390×852 phone). */
+  .paintings img.p1 {
+    top: 5%;
+    left: 8vw;
+    right: auto;
+    width: 58vw;
   }
 
-  .paintings img.p1 {
-    width: 80vw;
-    right: 10vw;
+  .paintings img.p2 {
+    top: 8%;
+    left: auto;
+    right: 6vw;
+    width: 26vw;
+  }
+
+  .paintings img.p3 {
+    top: 30%;
+    left: 38vw;
+    right: auto;
+    width: 44vw;
   }
 }
 
@@ -249,6 +290,26 @@ a.corner-cta:hover {
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
+}
+
+/* End-screen links stagger in behind the block fade. */
+.corner-end > .end-mail,
+.corner-end > .end-link {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0, 0, 1),
+    transform 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.corner-item.on > .corner-end > .end-mail,
+.corner-item.on > .corner-end > .end-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.corner-item.on > .corner-end > .end-link {
+  transition-delay: 80ms;
 }
 
 .end-mail {
@@ -275,22 +336,6 @@ a.corner-cta:hover {
 
 .end-link:hover {
   color: var(--ink);
-}
-
-.msg-in {
-  animation: msg-in 0.45s ease both;
-}
-
-@keyframes msg-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .step-btn {
@@ -626,10 +671,12 @@ a.corner-cta:hover {
 
   @keyframes settle {
     from {
+      opacity: 0.01;
       transform: translate(var(--fx, 0vw), 7vh) rotate(var(--fr, 0deg));
     }
 
     to {
+      opacity: 1;
       transform: translate(0vw, 0vh) rotate(0deg);
     }
   }
