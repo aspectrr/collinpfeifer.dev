@@ -261,14 +261,27 @@ a.corner-cta:hover {
 }
 
 @media (max-width: 640px) {
-  .paintings img.p2,
-  .paintings img.p3 {
-    display: none;
+  /* Three-up collage, staggered so it stays airy: p1 top-left, tall p2 top-right,
+	   p3 below-center. Sized to clear the corner text (~top 55% on a 390×852 phone). */
+  .paintings img.p1 {
+    top: 5%;
+    left: 8vw;
+    right: auto;
+    width: 58vw;
   }
 
-  .paintings img.p1 {
-    width: 80vw;
-    right: 10vw;
+  .paintings img.p2 {
+    top: 8%;
+    left: auto;
+    right: 6vw;
+    width: 26vw;
+  }
+
+  .paintings img.p3 {
+    top: 30%;
+    left: 38vw;
+    right: auto;
+    width: 44vw;
   }
 }
 
